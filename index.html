@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برينت ماستر | للطباعة الرقمية المتكاملة (Outdoor - Indoor - UV)</title>
+    <!-- خطوط عربية حديثة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        cmyk: {
+                            cyan: '#00AEEF',
+                            magenta: '#EC008C',
+                            yellow: '#FFF200',
+                            key: '#0F172A',
+                        }
+                    },
+                    boxShadow: {
+                        'cmyk': '0 10px 30px -10px rgba(0, 174, 239, 0.25), 0 10px 30px -10px rgba(236, 0, 140, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تأثيرات بصرية مخصصة مستوحاة من ألوان CMYK */
+        .cmyk-gradient-text {
+            background: linear-gradient(135deg, #00AEEF 0%, #EC008C 55%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cmyk-border-top {
+            position: relative;
+        }
+        .cmyk-border-top::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00AEEF 0%, #00AEEF 25%, #EC008C 25%, #EC008C 50%, #FFF200 50%, #FFF200 75%, #0F172A 75%, #0F172A 100%);
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00AEEF;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cmyk-cyan selection:text-white">
+
+    <!-- شريط التنقل (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm cmyk-border-top transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center bg-cmyk-key rounded-xl shadow-md overflow-hidden">
+                        <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-cmyk-cyan opacity-85 mix-blend-screen"></span>
+                        <span class="absolute -bottom-2 -left-2 w-6 h-6 rounded-full bg-cmyk-magenta opacity-85 mix-blend-screen"></span>
+                        <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-cmyk-yellow opacity-85 mix-blend-screen"></span>
+                        <i class="fa-solid fa-print text-white text-lg relative z-10"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-tight text-cmyk-key block leading-none">برينت<span class="text-cmyk-cyan">ماستر</span></span>
+                        <span class="text-xs font-semibold text-slate-500 tracking-wider">للحلول الطباعية المتكاملة</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (للكمبيوتر) -->
+                <nav class="hidden md:flex items-center gap-7 font-bold text-slate-700">
+                    <a href="#home" class="hover:text-cmyk-cyan transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-cmyk-magenta transition-colors">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-cmyk-magenta transition-colors">معرض الأعمال</a>
+                    <a href="#why-us" class="hover:text-cmyk-cyan transition-colors">لماذا نحن</a>
+                    <a href="#quote" class="hover:text-cmyk-magenta transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار التواصل والقائمة للموبايل -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:+201115524132" class="hidden lg:inline-flex items-center gap-2 text-sm font-extrabold text-cmyk-key hover:text-cmyk-cyan transition-colors px-3 py-2 rounded-xl bg-slate-100/80" dir="ltr">
+                        <i class="fa-solid fa-phone text-cmyk-cyan"></i>
+                        <span>01115524132</span>
+                    </a>
+                    <a href="https://wa.me/201115524132?text=مرحباً%20برينت%20ماستر،%20أرغب%20في%20الاستفسار%20عن%20خدمات%20الطباعة" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">واتساب: 01115524132</span>
+                    </a>
+                    <!-- زر قائمة الموبايل -->
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-cmyk-cyan">الرئيسية</a>
+            <a href="#services" class="block px-3 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-cmyk-magenta">خدماتنا</a>
+            <a href="#portfolio" class="block px-3 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-cmyk-magenta">معرض الأعمال</a>
+            <a href="#why-us" class="block px-3 py-2.5 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-cmyk-cyan">لماذا تختارنا</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="tel:+201115524132" class="px-3 py-2.5 rounded-lg font-bold bg-sky-50 text-cmyk-cyan text-center flex items-center justify-center gap-1.5 text-sm">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>اتصال مباشر</span>
+                </a>
+                <a href="https://wa.me/201115524132?text=مرحباً%20برينت%20ماستر،%20أرغب%20في%20الاستفسار%20عن%20خدمات%20الطباعة" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-lg font-bold bg-emerald-500 text-white text-center flex items-center justify-center gap-1.5 text-sm">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>واتساب</span>
+                </a>
+            </div>
+            <a href="#quote" class="block px-3 py-2.5 rounded-lg font-bold bg-cmyk-key text-white text-center mt-2">تواصل عبر الهاتف الآن</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-white pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-100">
+        <!-- دوائر ألوان CMYK خلفية -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-cmyk-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-cmyk-magenta/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/3 w-64 h-64 bg-cmyk-yellow/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- المحتوى النصي -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+                        <span class="flex gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cmyk-cyan"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cmyk-magenta"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cmyk-yellow"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cmyk-key"></span>
+                        </span>
+                        <span>أحدث تقنيات الطباعة الرقمية المتكاملة</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-cmyk-key leading-tight">
+                        دقة ألوان <span class="cmyk-gradient-text">تنبض بالحياة</span> وسرعة تنفيذ تفوق التوقعات
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        نحول أفكارك وتصاميمك إلى واقع ملموس بأعلى جودة طباعة رقمية: <strong>أوت دور (Outdoor)</strong> مقاوم للعوامل الجوية، <strong>إن دور (Indoor)</strong> فائق الوضوح، وطباعة <strong>اليو في (UV)</strong> المباشرة على كافة الخامات الصلبة.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="tel:+201115524132" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cmyk-key hover:bg-slate-800 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone text-cmyk-cyan"></i>
+                            <span>اتصل بنا: 01115524132</span>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-cmyk-key border-2 border-slate-200 font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <span>استكشف خدماتنا</span>
+                            <i class="fa-solid fa-layer-group text-cmyk-magenta"></i>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-cmyk-cyan">+1440</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-500">DPI دقة طباعة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-cmyk-magenta">+500</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-500">شركة ومطبعة شريكة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-cmyk-key">24 سـ</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-500">سرعة تسليم قياسية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العنصر البصري للطباعة عالية الجودة -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- إطار خلفي بألوان CMYK -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-cmyk-cyan via-cmyk-magenta to-cmyk-yellow rounded-3xl opacity-30 blur-lg"></div>
+                        
+                        <div class="relative bg-white p-4 rounded-3xl shadow-2xl border border-slate-100">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=900&q=80" 
+                                     onerror="this.src='https://placehold.co/800x600/0F172A/00AEEF?text=CMYK+Digital+Printing'"
+                                     alt="ماكينة طباعة رقمية حديثة عالية الدقة" 
+                                     class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
+                                
+                                <!-- شارة CMYK عائمة -->
+                                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl shadow flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-cmyk-cyan"></span>
+                                    <span class="w-3 h-3 rounded-full bg-cmyk-magenta"></span>
+                                    <span class="w-3 h-3 rounded-full bg-cmyk-yellow"></span>
+                                    <span class="w-3 h-3 rounded-full bg-cmyk-key"></span>
+                                    <span class="text-xs font-extrabold text-slate-800 mr-1">CMYK True Color</span>
+                                </div>
+                            </div>
+
+                            <!-- بطاقات مصغرة أسفل الصورة -->
+                            <div class="grid grid-cols-3 gap-2.5 mt-4">
+                                <div class="bg-sky-50 p-3 rounded-2xl text-center border border-sky-100">
+                                    <i class="fa-solid fa-sun text-cmyk-cyan text-lg mb-1"></i>
+                                    <div class="text-xs font-extrabold text-slate-800">Outdoor</div>
+                                    <div class="text-[11px] text-slate-500">مقاوم للشمس</div>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-2xl text-center border border-pink-100">
+                                    <i class="fa-solid fa-eye text-cmyk-magenta text-lg mb-1"></i>
+                                    <div class="text-xs font-extrabold text-slate-800">Indoor</div>
+                                    <div class="text-[11px] text-slate-500">دقة فائقة</div>
+                                </div>
+                                <div class="bg-amber-50 p-3 rounded-2xl text-center border border-amber-100">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-lg mb-1"></i>
+                                    <div class="text-xs font-extrabold text-slate-800">UV Print</div>
+                                    <div class="text-[11px] text-slate-500">طباعة بارزة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات (Services Section) -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-4 py-1 rounded-full bg-cmyk-cyan/10 text-cmyk-cyan font-bold text-sm">خدماتنا المتخصصة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-cmyk-key">حلول طباعية شاملة لكافة احتياجاتك الإعلانية</h2>
+                <p class="text-slate-600 text-base sm:text-lg">نمتلك أحدث خطوط الإنتاج لتقديم جودة استثنائية في الطباعة الخارجية والداخلية والطباعة المباشرة بتقنية UV.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- خدمة 1: طباعة الأوت دور (Outdoor) -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1.5 bg-cmyk-cyan"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-sky-50 text-cmyk-cyan flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-black text-cmyk-key">طباعة الأوت دور</h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">Outdoor</span>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            طباعة للمساحات الكبيرة والواجهات الخارجية بأحبار سولفنت وإيكو سولفنت عالية التحمل ضد أشعة الشمس المباشرة والأمطار والرطوبة لسنوات طويلة.
+                        </p>
+                        <div class="space-y-2.5 mb-8">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2">أبرز الخامات والاستخدامات:</h4>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-cyan"></i>
+                                <span><strong>بانر (Banner):</strong> عادي وعاكس ومخرم (Mesh)</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-cyan"></i>
+                                <span><strong>فليكس (Flex):</strong> للوحات المضيئة والواجهات</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-cyan"></i>
+                                <span><strong>فينيل وسي ثرو (See-Through):</strong> للزجاج والسيارات</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-cyan"></i>
+                                <span><strong>تغليف الكلادينج والأسطول التجاري</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="tel:+201115524132" class="w-full py-3.5 px-5 rounded-xl bg-sky-50 hover:bg-cmyk-cyan text-cmyk-cyan hover:text-white font-bold transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصل للاستفسار عن الأوت دور</span>
+                    </a>
+                </div>
+
+                <!-- خدمة 2: طباعة الإن دور (Indoor) -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1.5 bg-cmyk-magenta"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-pink-50 text-cmyk-magenta flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-black text-cmyk-key">طباعة الإن دور</h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-pink-100 text-pink-700">Indoor</span>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            طباعة داخلية فائقة الدقة (High Resolution) بأحبار صديقة للبيئة وبدون رائحة، مثالية للمعارض، المولات، الشركات، والديكورات الداخلية الراقية.
+                        </p>
+                        <div class="space-y-2.5 mb-8">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2">أبرز الخامات والاستخدامات:</h4>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-magenta"></i>
+                                <span><strong>ستاندات رول أب (Roll-up) وبوب أب (Pop-up)</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-magenta"></i>
+                                <span><strong>ألواح فوم بورد (Foam Board):</strong> سماكات متنوعة</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-magenta"></i>
+                                <span><strong>لوحات كانفاس (Canvas):</strong> فنية وديكورية</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-cmyk-magenta"></i>
+                                <span><strong>ملصقات وبوسترات كوشيه وجلوسي</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="tel:+201115524132" class="w-full py-3.5 px-5 rounded-xl bg-pink-50 hover:bg-cmyk-magenta text-cmyk-magenta hover:text-white font-bold transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصل للاستفسار عن الإن دور</span>
+                    </a>
+                </div>
+
+                <!-- خدمة 3: طباعة اليو في (UV Printing) -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1.5 bg-amber-400"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-black text-cmyk-key">طباعة اليو في</h3>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">UV Printing</span>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            أحدث تقنيات الطباعة المباشرة المجففة بالأشعة فوق البنفسجية على الخامات الصلبة والمسطحة مع إمكانية طباعة اللون الأبيض والورنيش البارز (3D Spot UV).
+                        </p>
+                        <div class="space-y-2.5 mb-8">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2">أبرز الخامات والاستخدامات:</h4>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span><strong>الأكريليك والزجاج والمرايا:</strong> للدروع واللافتات</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span><strong>الخشب والـ MDF والمعادن:</strong> للديكور والأثاث</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span><strong>الجلود والهدايا الدعائية:</strong> أغطية، أقلام، نوت بوك</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span><strong>مقاومة فائقة للخدش والاحتكاك والبهتان</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="tel:+201115524132" class="w-full py-3.5 px-5 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white font-bold transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصل للاستفسار عن طباعة UV</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الأعمال (Portfolio Gallery) -->
+    <section id="portfolio" class="py-20 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-2">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-sm">نماذج من أعمالنا</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-cmyk-key">معرض مشاريع الطباعة المنفذة</h2>
+                </div>
+
+                <!-- أزرار الفلترة -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button onclick="filterPortfolio('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-cmyk-key text-white shadow transition-all">
+                        الكل
+                    </button>
+                    <button onclick="filterPortfolio('outdoor')" data-filter="outdoor" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-sky-50 hover:text-cmyk-cyan border border-slate-200 transition-all">
+                        أوت دور (Outdoor)
+                    </button>
+                    <button onclick="filterPortfolio('indoor')" data-filter="indoor" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-pink-50 hover:text-cmyk-magenta border border-slate-200 transition-all">
+                        إن دور (Indoor)
+                    </button>
+                    <button onclick="filterPortfolio('uv')" data-filter="uv" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-amber-50 hover:text-amber-600 border border-slate-200 transition-all">
+                        يو في (UV)
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة الأعمال -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليد البطاقات عبر JavaScript لضمان سهولة الفلترة والمعاينة -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختارنا (Why Choose Us) -->
+    <section id="why-us" class="py-20 bg-cmyk-key text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-cmyk-cyan via-cmyk-magenta to-cmyk-yellow"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-cmyk-cyan font-bold text-sm">معايير الجودة لدينا</span>
+                <h2 class="text-3xl sm:text-4xl font-black">لماذا يثق بنا كبرى الشركات والمطابع؟</h2>
+                <p class="text-slate-300 text-base sm:text-lg">نجمع بين الخبرة الفنية والتكنولوجيا الحديثة لضمان خروج كل مطبوعة بأعلى معايير الجودة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ميزة 1 -->
+                <div class="bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-3xl p-7 hover:border-cmyk-cyan transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-cmyk-cyan/20 text-cmyk-cyan flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">دقة ألوان CMYK حقيقية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">معايرة دورية للألوان (Color Profiling) لضمان تطابق ألوان الطباعة مع الهوية البصرية لتصميمك بنسبة 100%.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-3xl p-7 hover:border-cmyk-magenta transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-cmyk-magenta/20 text-cmyk-magenta flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">أحدث ماكينات الطباعة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">نعمل برؤوس طباعة يابانية متطورة تمنحك تفاصيل متناهية الصغر ووضوحاً فائقاً حتى في الخطوط الدقيقة.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-3xl p-7 hover:border-cmyk-yellow transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-cmyk-yellow/20 text-cmyk-yellow flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">التزام صارم بالمواعيد</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">خطوط إنتاج تعمل على مدار الساعة لتلبية الطلبيات العاجلة والمشاريع الكبرى في الوقت المحدد دون تأخير.</p>
+                </div>
+
+                <!-- ميزة 4 -->
+                <div class="bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-3xl p-7 hover:border-emerald-400 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-400/20 text-emerald-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">أسعار تنافسية للجملة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">باقات أسعار خاصة لوكالات الدعاية والإعلان، المطابع، والشركات ذات التعاقدات المستمرة والكميات الكبيرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل المباشر عبر الهاتف والواتساب -->
+    <section id="quote" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100 space-y-6">
+                <span class="inline-block px-4 py-1 rounded-full bg-cmyk-cyan/10 text-cmyk-cyan font-bold text-sm">تواصل معنا</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-cmyk-key">جاهزون لتنفيذ مشروعك الطباعي القادم</h2>
+                <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                    للاستفسارات وطلبات الطباعة وعروض الأسعار، التواصل متاح مباشرة عبر رقم التليفون أو الواتساب على مدار الساعة.
+                </p>
+
+                <div class="pt-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-cmyk-cyan flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-cmyk-key text-lg">رقم التواصل المباشر</h4>
+                                <a href="tel:+201115524132" class="text-2xl font-black text-slate-900 hover:text-cmyk-cyan transition-colors inline-block mt-0.5" dir="ltr">01115524132</a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="tel:+201115524132" class="inline-flex items-center gap-2 bg-cmyk-key hover:bg-slate-800 text-white font-bold px-5 py-3 rounded-xl transition-colors text-sm">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>اتصال هاتفي</span>
+                            </a>
+                            <a href="https://wa.me/201115524132?text=مرحباً%20برينت%20ماستر،%20أرغب%20في%20الاستفسار%20عن%20خدمات%20الطباعة" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl transition-colors text-sm">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>مراسلة واتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- عن الشركة -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cmyk-cyan text-xl">
+                            <i class="fa-solid fa-print"></i>
+                        </div>
+                        <span class="text-2xl font-black text-white">برينت<span class="text-cmyk-cyan">ماستر</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        شريكك الموثوق في عالم الطباعة الرقمية الحديثة. نقدم حلول طباعة Outdoor و Indoor و UV بأعلى دقة ألوان وأسرع وقت تسليم.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" aria-label="فيسبوك" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cmyk-cyan hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="إنستغرام" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cmyk-magenta hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="لينكدإن" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cmyk-cyan hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-extrabold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-cmyk-cyan transition">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-cmyk-cyan transition">خدمات الطباعة</a></li>
+                        <li><a href="#portfolio" class="hover:text-cmyk-cyan transition">معرض الأعمال</a></li>
+                        <li><a href="#quote" class="hover:text-cmyk-cyan transition">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- خدماتنا -->
+                <div>
+                    <h4 class="text-white font-extrabold mb-4">أقسام الطباعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-cmyk-magenta transition">طباعة بانر وفليكس (Outdoor)</a></li>
+                        <li><a href="#services" class="hover:text-cmyk-magenta transition">تغليف واجهات وسيارات</a></li>
+                        <li><a href="#services" class="hover:text-cmyk-magenta transition">ستاندات رول أب وبوب أب</a></li>
+                        <li><a href="#services" class="hover:text-cmyk-magenta transition">طباعة فوم بورد وكانفاس</a></li>
+                        <li><a href="#services" class="hover:text-cmyk-magenta transition">طباعة UV على الأكريليك والخشب</a></li>
+                    </ul>
+                </div>
+
+                <!-- التواصل المباشر -->
+                <div>
+                    <h4 class="text-white font-extrabold mb-4">التواصل المباشر</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="space-y-2.5">
+                            <a href="tel:+201115524132" class="flex items-center gap-2 text-white font-extrabold hover:text-cmyk-cyan transition-colors">
+                                <i class="fa-solid fa-phone text-cmyk-cyan"></i>
+                                <span dir="ltr">01115524132</span>
+                            </a>
+                            <a href="https://wa.me/201115524132?text=مرحباً%20برينت%20ماستر،%20أرغب%20في%20الاستفسار%20عن%20خدمات%20الطباعة" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>تواصل واتساب مباشر</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 برينت ماستر للطباعة الرقمية. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-2">
+                    <span>ألوان الطباعة القياسية:</span>
+                    <span class="w-3 h-3 rounded-full bg-cmyk-cyan" title="Cyan"></span>
+                    <span class="w-3 h-3 rounded-full bg-cmyk-magenta" title="Magenta"></span>
+                    <span class="w-3 h-3 rounded-full bg-cmyk-yellow" title="Yellow"></span>
+                    <span class="w-3 h-3 rounded-full bg-black border border-slate-600" title="Key/Black"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة معاينة تفاصيل العمل (Portfolio Modal) -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePortfolioModal(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div class="relative h-64 sm:h-80 bg-slate-900">
+                <img id="modal-img" src="" alt="معاينة العمل" class="w-full h-full object-cover">
+                <span id="modal-badge" class="absolute bottom-4 right-4 px-4 py-1.5 rounded-full text-xs font-extrabold text-white shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <h3 id="modal-title" class="text-2xl font-black text-cmyk-key"></h3>
+                <p id="modal-desc" class="text-slate-600 leading-relaxed text-sm sm:text-base"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 block font-bold mb-0.5">الخامة:</span>
+                        <span id="modal-material" class="font-extrabold text-slate-800"></span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 block font-bold mb-0.5">التقنية:</span>
+                        <span id="modal-tech" class="font-extrabold text-slate-800"></span>
+                    </div>
+                </div>
+                <div class="pt-4 flex flex-wrap justify-end gap-3">
+                    <button onclick="closePortfolioModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إغلاق</button>
+                    <a id="modal-whatsapp-btn" href="https://wa.me/201115524132" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>استفسر عبر واتساب</span>
+                    </a>
+                    <a href="tel:+201115524132" onclick="closePortfolioModal()" class="px-6 py-2.5 rounded-xl bg-cmyk-key hover:bg-slate-800 text-white font-bold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-cmyk-cyan"></i>
+                        <span>اتصل لطلب عمل مشابه</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر الواتساب العائم في أسفل الصفحة -->
+    <a href="https://wa.me/201115524132?text=مرحباً%20برينت%20ماستر،%20أرغب%20في%20الاستفسار%20عن%20خدمات%20الطباعة" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="تواصل معنا عبر واتساب 01115524132"
+       class="fixed bottom-6 left-6 z-40 group flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl hover:shadow-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+        <span class="absolute -inset-1 rounded-full bg-emerald-400 opacity-30 animate-ping pointer-events-none"></span>
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl relative z-10"></i>
+        <div class="hidden sm:block text-right relative z-10">
+            <span class="block text-[11px] font-semibold text-emerald-100 leading-none">تواصل واتساب مباشر</span>
+            <span class="block text-sm font-black tracking-wide mt-0.5" dir="ltr">01115524132</span>
+        </div>
+    </a>
+
+    <!-- السكربت التفاعلي للموقع -->
+    <script>
+        // 1. التحكم في قائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. بيانات ومعرض الأعمال (Portfolio)
+        const portfolioItems = [
+            {
+                id: 1,
+                category: 'outdoor',
+                badge: 'أوت دور Outdoor',
+                badgeColor: 'bg-cmyk-cyan',
+                title: 'تغليف واجهة مول تجاري عملاقة',
+                desc: 'طباعة وتركيب واجهة إعلانية بمساحة 120 متر مربع باستخدام خامة الفليكس المضيء عالي التحمل المقاوم لأشعة الشمس والرياح.',
+                material: 'فليكس كوري مضيء 510 جرام',
+                tech: 'Solvent High-Speed 1440 DPI',
+                img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                category: 'uv',
+                badge: 'يو في UV Printing',
+                badgeColor: 'bg-amber-500',
+                title: 'دروع تكريم ولافتات أكريليك بارزة',
+                desc: 'طباعة مباشرة بتقنية UV على ألواح الأكريليك الشفاف والأسود مع طبقة حبر أبيض وورنيش لامع لإبراز الشعارات بشكل مجسم.',
+                material: 'أكريليك كاست مستورد 5 مم',
+                tech: 'Flatbed UV + 3D Spot Varnish',
+                img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                category: 'indoor',
+                badge: 'إن دور Indoor',
+                badgeColor: 'bg-cmyk-magenta',
+                title: 'تجهيز جناح معرض متكامل (Pop-up & Roll-up)',
+                desc: 'طباعة خلفيات بوب أب منحنية واستاندات رول أب بألوان CMYK مشبعة ودقة متناهية للمعارض والمؤتمرات الدولية.',
+                material: 'PVC معالج ضد الانعكاس + سلوفان مط',
+                tech: 'Eco-Solvent Ultra HD',
+                img: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                category: 'outdoor',
+                badge: 'أوت دور Outdoor',
+                badgeColor: 'bg-cmyk-cyan',
+                title: 'تغليف أسطول سيارات التوزيع التجاري',
+                desc: 'طباعة فينيل كاست مرن مخصص للانحناءات مع طبقة حماية لامينيشن ضد الخدش والغسيل المتكرر للسيارات.',
+                material: 'فينيل 3M كاست + لامينيشن حماية',
+                tech: 'Outdoor Eco-Solvent',
+                img: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5,
+                category: 'uv',
+                badge: 'يو في UV Printing',
+                badgeColor: 'bg-amber-500',
+                title: 'طباعة UV على الخشب والهدايا الدعائية',
+                desc: 'تخصيص مجموعة متكاملة من النوت بوك الجلدية، الأقلام المعدنية، والعلب الخشبية بشعار العميل بثبات تام.',
+                material: 'جلد طبيعي وخشب MDF ومعدن',
+                tech: 'Rotary & Flatbed UV LED',
+                img: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                category: 'indoor',
+                badge: 'إن دور Indoor',
+                badgeColor: 'bg-cmyk-magenta',
+                title: 'لوحات كانفاس وفوم بورد للديكور الإداري',
+                desc: 'مجموعة لوحات جدارية مشدودة على شاسيهات خشبية ولوحات إرشادية من الفوم بورد عالي الكثافة لمقر شركة تكنولوجيا.',
+                material: 'كانفاس قطني + فوم بورد 8 مم',
+                tech: 'Indoor 12-Color Pigment',
+                img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        let selectedModalItem = null;
+
+        function renderPortfolio(filter = 'all') {
+            const grid = document.getElementById('portfolio-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? portfolioItems 
+                : portfolioItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group cursor-pointer flex flex-col';
+                card.onclick = () => openPortfolioModal(item);
+
+                card.innerHTML = `
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        <img src="${item.img}" 
+                             onerror="this.src='https://placehold.co/600x400/0F172A/FFFFFF?text=${encodeURIComponent(item.badge)}'"
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 right-4 ${item.badgeColor} text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+                            ${item.badge}
+                        </span>
+                        <div class="absolute bottom-4 left-4 w-10 h-10 rounded-full bg-white/90 text-cmyk-key flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-black text-cmyk-key group-hover:text-cmyk-cyan transition-colors mb-2">${item.title}</h3>
+                            <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span><i class="fa-solid fa-layer-group text-cmyk-magenta ml-1"></i> ${item.material}</span>
+                            <span class="text-cmyk-cyan">التفاصيل ←</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterPortfolio(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-cmyk-key text-white shadow transition-all';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all';
+                }
+            });
+            renderPortfolio(category);
+        }
+
+        function openPortfolioModal(item) {
+            selectedModalItem = item;
+            document.getElementById('modal-img').src = item.img;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = item.badge;
+            badge.className = `absolute bottom-4 right-4 px-4 py-1.5 rounded-full text-xs font-extrabold text-white shadow ${item.badgeColor}`;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-material').textContent = item.material;
+            document.getElementById('modal-tech').textContent = item.tech;
+
+            const modalWaBtn = document.getElementById('modal-whatsapp-btn');
+            const modalWaText = encodeURIComponent(`مرحباً برينت ماستر، أرغب في الاستفسار عن عمل مشابه لـ: "${item.title}" (${item.material})`);
+            modalWaBtn.href = `https://wa.me/201115524132?text=${modalWaText}`;
+
+            document.getElementById('portfolio-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal(event) {
+            if (!event || event.target.id === 'portfolio-modal') {
+                document.getElementById('portfolio-modal').classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPortfolio('all');
+        });
+    </script>
+</body>
+</html>
